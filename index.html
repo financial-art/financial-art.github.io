@@ -255,22 +255,49 @@
       <p>Track individual holdings or inspect a connected portfolio without counting the same investments twice.</p>
     </div>
     <ul class="grid">
-      <li class="card"><span class="card__title">Add individual stocks and ETFs</span><span class="card__text">In Accounts, use + &gt; Add stock or ETF. Search by name, ticker or ISIN, choose the correct exchange listing, enter a fractional or whole quantity and optionally group holdings by broker. Quotes come from Yahoo Finance and values can be converted into your home currency.</span></li>
+      <li class="card"><span class="card__title">Add stocks, ETFs and broker cash</span><span class="card__text">In Accounts, use + &gt; Add broker holding. Choose Stock or ETF, search by name, ticker or ISIN and enter your quantity, or choose Cash at broker and enter an amount and currency. Every holding belongs to a broker account. Select an existing broker or choose Add broker account at the top of the dropdown. Saving the new broker selects it without clearing your holding form. Quotes come from Yahoo Finance and values are converted into your home currency.</span></li>
+      <li class="card"><span class="card__title">Real broker accounts, calculated balances</span><span class="card__text">Manual brokers shows a separate expandable card for each broker, even an empty one. Broker accounts have a name, bank, optional IBAN for recognizing transfers, owner and wealth-inclusion setting. Their read-only balance is calculated from their stocks, ETFs and cash. Balance snapshots preserve the combined history. The account pencil opens its details and complete holdings list, where the round + adds a position and row pencils edit it.</span></li>
       <li class="card"><span class="card__title">One compact portfolio format</span><span class="card__text">Manual holdings, Interactive Brokers and SnapTrade use the same two-line presentation: name and home-currency value, then ticker, quantity, unit price and a foreign-currency total where applicable. Values are sorted, long portfolios have a five-row preview and View all opens the full list. Privacy mode masks amounts and quantities.</span></li>
       <li class="card"><span class="card__title">Refresh without the noise</span><span class="card__text">Manual holdings share a single expandable import-status card. Expanded tickers turn blue as updates succeed. Up to four quote requests run concurrently and duplicate tickers share a request. New-transaction accounts retain their priority and the manual stocks card stays last.</span></li>
-      <li class="card"><span class="card__title">A breakdown, not extra wealth</span><span class="card__text">Only the total value of a connected brokerage account contributes to net worth. Its securities and cash are a read-only breakdown. Do not add those same holdings manually as well. Missing conversions or incomplete provider data are not silently treated as zero or an assumed exchange rate.</span></li>
+      <li class="card"><span class="card__title">A breakdown, not extra wealth</span><span class="card__text">Only the total value of each broker account contributes to net worth, never its underlying positions a second time. Manual broker totals are calculated from your holdings; connected IBKR and SnapTrade balances come from the provider with a read-only breakdown. Do not add connected holdings manually as well. Missing conversions or incomplete provider data are not silently treated as zero or an assumed exchange rate.</span></li>
     </ul>
     <p class="fineprint">Stock/ETF tracking and brokerage portfolio breakdowns share the same trial and one-time unlock as Trips and FIRE. The existing account balance integration remains available without premium. Quotes and provider data may be delayed or unavailable, are not live trading data, and require internet access when refreshed.</p>
     <div class="showcase showcase--flip">
       <figure class="showcase__phone">
         <img src="assets/screenshots/mobile-investments-menu.png" width="390" height="844"
-             alt="Accounts plus menu in the demo, showing Add stock or ETF and the SnapTrade connection option" loading="lazy" decoding="async">
-        <figcaption><strong>Holdings and broker connections in one place</strong>Find Add stock or ETF and SnapTrade in the Accounts plus menu. Real connections stay blocked while exploring the demo.</figcaption>
+             alt="Accounts plus menu in the demo, showing Add broker holding and the SnapTrade connection option" loading="lazy" decoding="async">
+        <figcaption><strong>Holdings and broker connections in one place</strong>Find Add broker holding and SnapTrade in the Accounts plus menu. Real connections stay blocked while exploring the demo.</figcaption>
       </figure>
       <ul class="showcase__list">
-        <li><strong>Start without a broker connection</strong>Enter the stock or ETF and the quantity you own. Optional broker names keep manually maintained holdings organised.</li>
+        <li><strong>Start without an API connection</strong>Choose a broker account for every stock, ETF or cash position. The dropdown lists your brokers and puts Add broker account first. Cancelling account creation keeps your existing selection.</li>
         <li><strong>Inspect a connected account</strong>IBKR Flex Queries and SnapTrade Personal display positions and cash beneath their existing account balance, without creating duplicate wealth accounts.</li>
         <li><strong>Explore safely</strong>The browser demo includes fictional holdings and two sample broker portfolios. Live quote searches and real account connections remain blocked.</li>
+      </ul>
+    </div>
+
+    <div class="showcase">
+      <figure class="showcase__wide">
+        <img src="assets/screenshots/desktop-manual-brokers.png" width="1440" height="900"
+             alt="Manual brokers with separate expanded DEGIRO and Keytrade account cards, calculated totals and compact stock, ETF and cash rows" loading="lazy" decoding="async">
+        <figcaption><strong>One card per manual broker</strong>Expand the arrow beside the name to inspect value-sorted positions. The broker pencil opens account details instead of a name-only rename dialog.</figcaption>
+      </figure>
+      <figure class="showcase__phone">
+        <img src="assets/screenshots/mobile-broker-details.png" width="390" height="844"
+             alt="Saved broker account details showing the Broker holdings section with position-edit pencils and the round add-holding action" loading="lazy" decoding="async">
+        <figcaption><strong>Manage positions inside the broker account</strong>Saved accounts show their holdings and add action. A new account form hides that section until positions can actually be added.</figcaption>
+      </figure>
+    </div>
+
+    <div class="showcase showcase--flip">
+      <figure class="showcase__phone">
+        <img src="assets/screenshots/mobile-broker-dropdown.png" width="390" height="844"
+             alt="Broker account dropdown with Add broker account first, followed by the existing DEGIRO and Keytrade accounts" loading="lazy" decoding="async">
+        <figcaption><strong>Create a broker without leaving your holding behind</strong>The first dropdown option opens the full broker-account form. Saving selects the new account and preserves your position details.</figcaption>
+      </figure>
+      <ul class="showcase__list">
+        <li><strong>Existing and new brokers together</strong>Select an existing broker or create one from the same dropdown, including when there are no brokers yet.</li>
+        <li><strong>Only show available actions</strong>The new-account form does not show a positions section or a save-and-reopen warning. Saved accounts expose their holdings and circular add action.</li>
+        <li><strong>Keep one wealth total</strong>The account total includes its registered stock, ETF and cash positions. Excluding the broker from wealth excludes that total.</li>
       </ul>
     </div>
 
@@ -506,9 +533,10 @@
           transactions, categories, trips, charts, FIRE projections, maps, individual stocks/ETFs and sample IBKR and SnapTrade portfolios
           without entering a single detail of your own financial information. The demo database can be reset at
           any time, so you can safely repeat the tour and test different screens.
-          Open Settings &gt; Accounts to inspect the sample portfolios, use + to find Add stock or ETF,
+          Open Settings &gt; Accounts to inspect Manual brokers and the sample portfolios, use + to find Add broker holding,
           and open Connections to see SnapTrade and the other providers. Real broker connections and live
           quote searches are blocked in the demo; no keys or real account details are needed.
+          The 32-step guided tour also shows the expandable broker cards, calculated balances and position controls.
         </p>
       </div>
       <div class="demo__actions">
